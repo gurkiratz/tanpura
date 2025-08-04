@@ -1,0 +1,17 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+# Tanpura App Description
+
+An Expo React Native app for Indian classical music practice (riyaaz), providing high-quality, seamless looping of tanpura and tabla audio. Features: uninterrupted playback, a minimal, intuitive UI, and recordings of various taals and tanpura tunings.
+
+## Technologies
+
+- Expo React Native app
+- Expo Router
+- Nativewind for Tailwind styling
+- luide-react-native for icons
+- expo-audio for Audio integration

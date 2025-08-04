@@ -1,0 +1,30 @@
+---
+description: Provides the UI/UX structure
+globs:
+alwaysApply: false
+---
+
+🎨 OVERALL UI STRUCTURE
+
+Think of this as a single-screen app (for MVP), vertically stacked.
+
+┌─────────────────────────────┐
+│ App Header │
+│ (Tanpura + Tabla) │
+├─────────────────────────────┤
+│ Pitch Selector ─────────┐ │
+│ Taal Selector ─────────┤ │
+│ Tempo Selector ─────────┘ │
+├─────────────────────────────┤
+│ [▶︎ Play / Pause Button] │
+│ [🔈 Volume Sliders] │
+├─────────────────────────────┤
+│ Status / Info Bar │
+│ (Playing: C, TeenTaal)│
+└─────────────────────────────┘
+
+✨ VISUAL STYLE (Light Minimalist)
+• Background: Off-white or light gray
+• Primary color: Deep brown or maroon (nod to Indian classical)
+• Icons: Play, Pause, Volume, Settings
+• Haptic feedback on button press (via expo-haptics)
