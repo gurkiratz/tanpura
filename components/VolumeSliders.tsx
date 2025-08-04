@@ -1,3 +1,4 @@
+import Slider from '@react-native-community/slider'
 import { Minus, Music, Plus, Volume2 } from 'lucide-react-native'
 import { Text, TouchableOpacity, View } from 'react-native'
 
@@ -24,25 +25,33 @@ export default function VolumeSliders({
             Tanpura Volume
           </Text>
         </View>
-        <View className="flex-row items-center space-x-3">
+        <View className="flex-row items-center">
           <TouchableOpacity
-            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center"
+            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center mr-4"
             onPress={() =>
               onTanpuraVolumeChange?.(Math.max(0, tanpuraVolume - 10))
             }
           >
             <Minus size={14} color="#8B4513" />
           </TouchableOpacity>
+
           <View className="flex-1">
-            <View className="bg-gray-200 h-2 rounded-full">
-              <View
-                className="bg-classical-brown h-2 rounded-full"
-                style={{ width: `${tanpuraVolume}%` }}
-              />
-            </View>
+            <Slider
+              style={{ height: 40 }}
+              minimumValue={0}
+              maximumValue={100}
+              value={tanpuraVolume}
+              onValueChange={(value) =>
+                onTanpuraVolumeChange?.(Math.round(value))
+              }
+              minimumTrackTintColor="#8B4513"
+              maximumTrackTintColor="#e5e7eb"
+              thumbTintColor="#8B4513"
+            />
           </View>
+
           <TouchableOpacity
-            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center"
+            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center ml-4"
             onPress={() =>
               onTanpuraVolumeChange?.(Math.min(100, tanpuraVolume + 10))
             }
@@ -63,23 +72,31 @@ export default function VolumeSliders({
             Tabla Volume
           </Text>
         </View>
-        <View className="flex-row items-center space-x-3">
+        <View className="flex-row items-center">
           <TouchableOpacity
-            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center"
+            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center mr-4"
             onPress={() => onTablaVolumeChange?.(Math.max(0, tablaVolume - 10))}
           >
             <Minus size={14} color="#8B4513" />
           </TouchableOpacity>
+
           <View className="flex-1">
-            <View className="bg-gray-200 h-2 rounded-full">
-              <View
-                className="bg-classical-brown h-2 rounded-full"
-                style={{ width: `${tablaVolume}%` }}
-              />
-            </View>
+            <Slider
+              style={{ height: 40 }}
+              minimumValue={0}
+              maximumValue={100}
+              value={tablaVolume}
+              onValueChange={(value) =>
+                onTablaVolumeChange?.(Math.round(value))
+              }
+              minimumTrackTintColor="#8B4513"
+              maximumTrackTintColor="#e5e7eb"
+              thumbTintColor="#8B4513"
+            />
           </View>
+
           <TouchableOpacity
-            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center"
+            className="w-8 h-8 bg-gray-200 rounded-full items-center justify-center ml-4"
             onPress={() =>
               onTablaVolumeChange?.(Math.min(100, tablaVolume + 10))
             }

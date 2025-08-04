@@ -36,16 +36,22 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
   const { fadeIn, fadeOut, stopFade } = useAudioFade()
   const { controls: backgroundControls } = useBackgroundAudio()
 
-  // Enable looping for seamless tanpura playback
+  // Enable looping and set initial volume for seamless tanpura playback
   useEffect(() => {
     player.loop = true
+    // Ensure volume is properly set when player is ready
+    const initialVolume = 70 / 100 // 70% converted to 0-1 scale
+    player.volume = initialVolume
+    console.log(
+      `🔊 Player volume initialized: 70% (${initialVolume} on 0-1 scale)`
+    )
   }, [player])
 
   const [state, setState] = useState<AudioPlayerState>({
     isPlaying: false,
     isLoading: false,
     error: null,
-    volume: 0.7, // Default 70%
+    volume: 70, // Default 70% (stored as percentage 0-100)
     duration: 0,
     position: 0,
   })
@@ -56,8 +62,12 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
       try {
         setState((prev) => ({ ...prev, isLoading: true, error: null }))
 
-        // Set initial volume
-        player.volume = state.volume
+        // Set initial volume (convert percentage to 0-1 scale)
+        const initialVolume = state.volume / 100
+        player.volume = initialVolume
+        console.log(
+          `🔊 Initial volume set: ${state.volume}% (${initialVolume} on 0-1 scale)`
+        )
 
         setState((prev) => ({ ...prev, isLoading: false }))
       } catch (error) {
@@ -71,7 +81,7 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
     }
 
     setupAudio()
-  }, [])
+  }, []) // Run once on mount
 
   // Listen to playback status updates
   useEffect(() => {
@@ -85,7 +95,8 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
         setState((prev) => ({ ...prev, error: null, isPlaying: true }))
         player.play()
         // Add fade-in effect when playing
-        await fadeIn(player, player.volume || 0.7, 500)
+        const targetVolume = (state.volume || 70) / 100 // Convert percentage to 0-1
+        await fadeIn(player, targetVolume, 500)
       } catch (error) {
         setState((prev) => ({
           ...prev,
@@ -146,7 +157,8 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
     },
 
     fadeIn: async (duration: number = 1000) => {
-      await fadeIn(player, player.volume || 0.7, duration)
+      const targetVolume = (state.volume || 70) / 100 // Convert percentage to 0-1
+      await fadeIn(player, targetVolume, duration)
     },
 
     fadeOut: async (duration: number = 1000) => {
