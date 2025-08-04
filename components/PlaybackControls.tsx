@@ -4,6 +4,7 @@ import VolumeSliders from './VolumeSliders'
 
 interface PlaybackControlsProps {
   isPlaying?: boolean
+  isLoading?: boolean
   tanpuraVolume?: number
   tablaVolume?: number
   onPlayPause?: () => void
@@ -13,6 +14,7 @@ interface PlaybackControlsProps {
 
 export default function PlaybackControls({
   isPlaying,
+  isLoading,
   tanpuraVolume,
   tablaVolume,
   onPlayPause,
@@ -21,7 +23,11 @@ export default function PlaybackControls({
 }: PlaybackControlsProps) {
   return (
     <View className="px-6 py-4">
-      <PlayPauseButton isPlaying={isPlaying} onPress={onPlayPause} />
+      <PlayPauseButton
+        isPlaying={isPlaying}
+        isLoading={isLoading}
+        onPress={onPlayPause}
+      />
       <VolumeSliders
         tanpuraVolume={tanpuraVolume}
         tablaVolume={tablaVolume}

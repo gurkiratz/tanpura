@@ -1,25 +1,47 @@
-import Header from '@/components/Header'
+import ErrorDisplay from '@/components/ErrorDisplay'
 import PlaybackControls from '@/components/PlaybackControls'
 import SelectorsSection from '@/components/SelectorsSection'
 import StatusBar from '@/components/StatusBar'
+import { useAudioMode } from '@/hooks/useAudioMode'
+import { useTanpuraPlayer } from '@/hooks/useAudioPlayer'
 import { useState } from 'react'
 import { View } from 'react-native'
 
 export default function Index() {
-  const [isPlaying, setIsPlaying] = useState(false)
+  // Configure audio mode for background playback
+  useAudioMode()
+
+  // Audio player hook
+  const { state: audioState, controls: audioControls } = useTanpuraPlayer()
+
+  // UI state
   const [selectedPitch, setSelectedPitch] = useState('C#')
   const [selectedTaal, setSelectedTaal] = useState('Teentaal')
   const [selectedTempo, setSelectedTempo] = useState('60 BPM')
-  const [tanpuraVolume, setTanpuraVolume] = useState(70)
   const [tablaVolume, setTablaVolume] = useState(50)
 
-  const handlePlayPause = () => {
-    setIsPlaying(!isPlaying)
+  const handlePlayPause = async () => {
+    if (audioState.isPlaying) {
+      await audioControls.pause()
+    } else {
+      await audioControls.play()
+    }
+  }
+
+  const handleVolumeChange = (volume: number) => {
+    audioControls.setVolume(volume)
+  }
+
+  const handleErrorDismiss = () => {
+    // In a real app, you might want to clear the error in the audio service
+    // For now, errors will automatically clear when new actions are taken
   }
 
   return (
     <View className="flex-1 bg-gray-50">
-      <Header />
+      {/* <Header /> */}
+
+      <ErrorDisplay error={audioState.error} onDismiss={handleErrorDismiss} />
 
       <View className="flex-1">
         <SelectorsSection
@@ -32,11 +54,12 @@ export default function Index() {
         />
 
         <PlaybackControls
-          isPlaying={isPlaying}
-          tanpuraVolume={tanpuraVolume}
+          isPlaying={audioState.isPlaying}
+          isLoading={audioState.isLoading}
+          tanpuraVolume={audioState.volume}
           tablaVolume={tablaVolume}
           onPlayPause={handlePlayPause}
-          onTanpuraVolumeChange={setTanpuraVolume}
+          onTanpuraVolumeChange={handleVolumeChange}
           onTablaVolumeChange={setTablaVolume}
         />
       </View>
@@ -45,7 +68,7 @@ export default function Index() {
         pitch={selectedPitch}
         taal={selectedTaal}
         tempo={selectedTempo}
-        isPlaying={isPlaying}
+        isPlaying={audioState.isPlaying}
       />
     </View>
   )

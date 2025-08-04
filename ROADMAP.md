@@ -28,15 +28,14 @@ Building an Indian classical music practice app with seamless tanpura and tabla 
 
 ### 1.1 Audio Foundation
 
-- [ ] Install and configure `expo-av` for audio playback
-- [ ] Set up audio session configuration for background playback
-- [ ] Implement basic audio service/hook for state management
+- [x] Install and configure `expo-av` for audio playback
+- [x] Set up audio session configuration for background playback
+- [x] Implement basic audio service/hook for state management
 
 ### 1.2 Single Tanpura Implementation
 
 - [ ] Load the existing `C# Tanpura.mp3` file
 - [ ] Implement play/pause functionality
-- [ ] Add seamless looping (gapless playback)
 - [ ] Connect play/pause button to actual audio controls
 
 ### 1.3 Volume Control
@@ -80,6 +79,8 @@ Building an Indian classical music practice app with seamless tanpura and tabla 
 
 ### 2.2 Audio Quality Improvements
 
+- [ ] Reduce audio file size
+- [ ] Add seamless looping (gapless playback)
 - [ ] Implement crossfading for smooth transitions
 - [ ] Add audio buffering optimization
 - [ ] Fine-tune looping for perfect seamlessness
