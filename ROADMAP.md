@@ -34,14 +34,14 @@ Building an Indian classical music practice app with seamless tanpura and tabla 
 
 ### 1.2 Single Tanpura Implementation
 
-- [ ] Load the existing `C# Tanpura.mp3` file
-- [ ] Implement play/pause functionality
-- [ ] Connect play/pause button to actual audio controls
+- [x] Load the existing `C# Tanpura.mp3` file
+- [x] Implement play/pause functionality
+- [x] Connect play/pause button to actual audio controls
 
 ### 1.3 Volume Control
 
 - [ ] Implement tanpura volume slider functionality
-- [ ] Connect volume state to audio playback level
+- [x] Connect volume state to audio playback level
 - [ ] Add volume persistence (AsyncStorage)
 
 ### 1.4 Status Integration
@@ -220,3 +220,34 @@ Building an Indian classical music practice app with seamless tanpura and tabla 
 - Test extensively on real devices with musicians
 - Consider different headphone/speaker setups during testing
 - Maintain cultural authenticity in sound and design choices
+
+---
+
+## 📱 **Background Audio Expected Behavior (iOS/Android)**
+
+**Note**: Background audio only works in standalone builds (TestFlight/App Store), not in Expo Go.
+
+### Expected functionality in production build:
+
+- ✅ **Press home button** → Audio continues playing
+- ✅ **Lock screen** → Audio continues playing
+- ✅ **Switch to other apps** → Audio continues playing
+- ✅ **Control Center** → Shows tanpura audio controls
+- ✅ **Silent mode** → Audio plays (playsInSilentMode: true)
+- ✅ **Phone calls** → Audio ducks appropriately
+
+### 📱 To Test Background Audio on iOS:
+
+**Option 1: Build for TestFlight/App Store**
+
+```bash
+# Build for iOS
+eas build --platform ios --profile preview
+```
+
+**Option 2: Build Development Build**
+
+```bash
+# Create development build with proper entitlements
+eas build --platform ios --profile development
+```

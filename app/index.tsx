@@ -4,6 +4,7 @@ import SelectorsSection from '@/components/SelectorsSection'
 import StatusBar from '@/components/StatusBar'
 import { useAudioMode } from '@/hooks/useAudioMode'
 import { useTanpuraPlayer } from '@/hooks/useAudioPlayer'
+import { useBackgroundAudio } from '@/hooks/useBackgroundAudio'
 import { useState } from 'react'
 import { View } from 'react-native'
 
@@ -13,6 +14,10 @@ export default function Index() {
 
   // Audio player hook
   const { state: audioState, controls: audioControls } = useTanpuraPlayer()
+
+  // Background audio testing
+  const { state: backgroundState, controls: backgroundControls } =
+    useBackgroundAudio()
 
   // UI state
   const [selectedPitch, setSelectedPitch] = useState('C#')

@@ -1,5 +1,7 @@
 import { AudioSource, useAudioPlayer } from 'expo-audio'
 import { useEffect, useState } from 'react'
+import { useAudioFade } from './useAudioFade'
+import { useBackgroundAudio } from './useBackgroundAudio'
 
 // Audio source for the C# tanpura file
 const TANPURA_AUDIO: AudioSource = require('@/assets/audios/tanpura/C# Tanpura.mp3')
@@ -19,6 +21,9 @@ interface AudioPlayerControls {
   stop: () => Promise<void>
   setVolume: (volume: number) => void
   seekTo: (position: number) => Promise<void>
+  fadeIn: (duration?: number) => Promise<void>
+  fadeOut: (duration?: number) => Promise<void>
+  testBackgroundPlayback: () => Promise<boolean>
 }
 
 interface UseAudioPlayerReturn {
@@ -28,6 +33,13 @@ interface UseAudioPlayerReturn {
 
 export function useTanpuraPlayer(): UseAudioPlayerReturn {
   const player = useAudioPlayer(TANPURA_AUDIO)
+  const { fadeIn, fadeOut, stopFade } = useAudioFade()
+  const { controls: backgroundControls } = useBackgroundAudio()
+
+  // Enable looping for seamless tanpura playback
+  useEffect(() => {
+    player.loop = true
+  }, [player])
 
   const [state, setState] = useState<AudioPlayerState>({
     isPlaying: false,
@@ -67,11 +79,13 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
     // The exact properties of AudioStatus may differ from documentation
   }, [player])
 
-  const controls: AudioPlayerControls = {
+  const controls = {
     play: async () => {
       try {
         setState((prev) => ({ ...prev, error: null, isPlaying: true }))
         player.play()
+        // Add fade-in effect when playing
+        await fadeIn(player, player.volume || 0.7, 500)
       } catch (error) {
         setState((prev) => ({
           ...prev,
@@ -84,6 +98,8 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
 
     pause: async () => {
       try {
+        // Add fade-out effect before pausing
+        await fadeOut(player, 500)
         setState((prev) => ({ ...prev, error: null, isPlaying: false }))
         player.pause()
       } catch (error) {
@@ -97,6 +113,8 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
 
     stop: async () => {
       try {
+        // Add fade-out effect before stopping
+        await fadeOut(player, 800)
         setState((prev) => ({ ...prev, error: null, isPlaying: false }))
         player.pause()
         await player.seekTo(0)
@@ -126,6 +144,16 @@ export function useTanpuraPlayer(): UseAudioPlayerReturn {
         }))
       }
     },
+
+    fadeIn: async (duration: number = 1000) => {
+      await fadeIn(player, player.volume || 0.7, duration)
+    },
+
+    fadeOut: async (duration: number = 1000) => {
+      await fadeOut(player, duration)
+    },
+
+    testBackgroundPlayback: backgroundControls.testBackgroundPlayback,
   }
 
   return {
